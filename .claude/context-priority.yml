@@ -1,0 +1,167 @@
+# Claude読み込み優先度設定
+version: "1.0"
+updated: "2024-01-15"
+author: "Development Team"
+
+# ============================================
+# 優先度レベル定義
+# ============================================
+priority_levels:
+  # 最重要 - 常に読み込む
+  critical:
+    description: "プロジェクトの基本ルールと現在のコンテキスト"
+    files:
+      - "CLAUDE.md"                              # プロジェクトルール
+      - "01-project-basics/project-overview.md"  # プロジェクト概要
+      - "02-device-specific/current-device.md"   # 現在の対象端末
+
+  # 高 - ほとんどのタスクで必要
+  high:
+    description: "アーキテクチャとコーディング標準"
+    files:
+      - "03-architecture/coding-standards.md"    # コーディング規約
+      - "03-architecture/app-architecture.md"    # アプリ構成
+      - "04-apis/custom-sdk-docs/overview.md"    # 独自SDK概要
+
+  # 中 - タスクに応じて読み込む
+  medium:
+    description: "詳細な実装情報と設定"
+    directories:
+      - "04-apis/custom-sdk-docs/"              # SDK詳細
+      - "05-configurations/"                     # 各種設定
+      - "06-testing/"                           # テスト情報
+
+  # 低 - 必要時のみ参照
+  low:
+    description: "トラブルシューティングと詳細資料"
+    directories:
+      - "07-troubleshooting/"                   # エラー対応
+      - "02-device-specific/legacy/"            # 旧端末情報
+
+  # アーカイブ - 通常読み込まない
+  archive:
+    description: "古い情報や非推奨のドキュメント"
+    directories:
+      - "99-archive/"
+
+# ============================================
+# タスク別コンテキストセット
+# ============================================
+task_contexts:
+  # 新機能開発
+  new_feature:
+    description: "新しい機能を追加する際のコンテキスト"
+    includes:
+      - priority: critical
+      - priority: high
+      - files:
+        - "04-apis/api-endpoints.md"
+        - "05-configurations/feature-flags.json"
+    
+  # バグ修正
+  bug_fix:
+    description: "バグを修正する際のコンテキスト"
+    includes:
+      - files:
+        - "CLAUDE.md"
+        - "07-troubleshooting/common-errors.md"
+        - "07-troubleshooting/debug-guide.md"
+        - "06-testing/test-strategy.md"
+    
+  # UI/UX開発
+  ui_development:
+    description: "画面開発を行う際のコンテキスト"
+    includes:
+      - priority: critical
+      - files:
+        - "03-architecture/ui-components.md"
+        - "02-device-specific/screen-specs.md"
+        - "03-architecture/navigation-patterns.md"
+    
+  # パフォーマンス改善
+  performance:
+    description: "パフォーマンス最適化のコンテキスト"
+    includes:
+      - files:
+        - "CLAUDE.md"
+        - "07-troubleshooting/performance-guide.md"
+        - "05-configurations/performance-config.json"
+    
+  # セキュリティ対応
+  security:
+    description: "セキュリティ関連の実装"
+    includes:
+      - priority: critical
+      - files:
+        - "03-architecture/security-guidelines.md"
+        - "04-apis/auth-api.md"
+        - "05-configurations/security-config.json"
+
+  # テスト実装
+  testing:
+    description: "テストコード作成"
+    includes:
+      - files:
+        - "CLAUDE.md"
+        - "06-testing/test-strategy.md"
+        - "06-testing/test-templates.md"
+        - "06-testing/test-data.json"
+
+  # リリース準備
+  release:
+    description: "リリース準備作業"
+    includes:
+      - files:
+        - "CLAUDE.md"
+        - "05-configurations/release-checklist.md"
+        - "05-configurations/build-config.md"
+
+# ============================================
+# 端末別コンテキスト
+# ============================================
+device_contexts:
+  model_a:
+    description: "Model A向け開発"
+    base_context: "new_feature"  # 基本となるタスクコンテキスト
+    additional_files:
+      - "02-device-specific/model-a/hardware-spec.md"
+      - "02-device-specific/model-a/sdk-usage.md"
+      - "02-device-specific/model-a/limitations.md"
+  
+  model_b:
+    description: "Model B向け開発"
+    base_context: "new_feature"
+    additional_files:
+      - "02-device-specific/model-b/hardware-spec.md"
+      - "02-device-specific/model-b/sdk-usage.md"
+
+# ============================================
+# 読み込みルール
+# ============================================
+loading_rules:
+  # 最大ファイルサイズ
+  max_file_size_kb: 100
+  
+  # 除外パターン
+  exclude_patterns:
+    - "*.tmp"
+    - "*.log"
+    - ".DS_Store"
+    - "Thumbs.db"
+  
+  # 自動要約が必要なファイル
+  summarize_if_large:
+    - "04-apis/custom-sdk-docs/full-reference.md"
+    - "07-troubleshooting/error-catalog.md"
+
+# ============================================
+# 使用方法
+# ============================================
+usage_instructions: |
+  1. タスク開始時に適切なtask_contextを選択
+  2. 対象端末がある場合はdevice_contextを追加
+  3. 必要に応じて個別ファイルを追加読み込み
+  
+  例: Model Aで新機能開発
+  - task_context: new_feature
+  - device_context: model_a

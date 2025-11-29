@@ -1,0 +1,98 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.iml
+*.sublime-project
+*.sublime-workspace
+
+# Android development
+*.apk
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+build/
+.gradle/
+local.properties
+proguard/
+*.log
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Sensitive information
+*.keystore
+*.jks
+keystore.properties
+signing.properties
+secrets.properties
+api-keys.properties
+
+# Environment specific
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.cache
+~$*
+
+# Test coverage
+*.exec
+*.ec
+coverage/
+htmlcov/
+.coverage
+.pytest_cache/
+
+# Dependencies
+node_modules/
+vendor/
+
+# Custom - Project specific excludes
+# Exclude personal notes or drafts
+personal-notes/
+drafts/
+*.draft.md
+
+# Exclude any credential files
+credentials/
+*-credentials.*
+*-private.*
+
+# But include .claude folder (important for AI context)
+!.claude/
+!.claude/**
+
+# Exclude large binary files that might be generated
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Exclude any auto-generated documentation
+docs/generated/
+autodoc/
