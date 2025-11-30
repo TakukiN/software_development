@@ -51,7 +51,22 @@ Repository (データアクセス抽象化)
 DataSource (API/DB/Cache)
 ```
 
-### ディレクトリ構成
+### プロジェクトディレクトリ構成
+```
+project-root/
+├── 00-setup/         # 開発環境セットアップ
+├── 01-requirements/  # 要件定義・企画
+├── 02-design/        # UI/UXデザイン
+├── 03-architecture/  # アーキテクチャ設計
+├── 04-implementation/# 実装
+├── 05-testing/       # テスト
+├── 06-release/       # リリース準備
+├── 07-operations/    # 運用・保守
+├── 99-common/        # 共通リソース
+└── .claude/          # AI活用コンテキスト
+```
+
+### アプリケーションコード構成
 ```
 com.company.app/
 ├── data/           # Repository, DataSource
@@ -146,13 +161,15 @@ signingConfigs {
 
 ## 🆘 困ったときは
 
-1. **ビルドエラー**: 07-troubleshooting/build-errors.md
-2. **実行時エラー**: 07-troubleshooting/runtime-errors.md
-3. **デバイス固有問題**: 02-device-specific/
+1. **ビルドエラー**: .claude/07-troubleshooting/build-errors.md
+2. **実行時エラー**: .claude/07-troubleshooting/runtime-errors.md
+3. **デバイス固有問題**: .claude/02-device-specific/
+4. **プロセスガイド**: 各プロセスフォルダ（00-setup/～07-operations/）を参照
 
 ## 📝 このファイルの更新履歴
 
 - 2024-01-15: 初版作成
+- 2025-11-30: プロジェクトディレクトリ構成を追加、フォルダ名を99-common/に修正
 - [更新時は日付と内容を記載]
 
 ---
